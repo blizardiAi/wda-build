@@ -26,10 +26,11 @@ jobs:
 
       - name: Package .app into .ipa without dSYM
         run: |
+          rm -rf Payload WebDriverAgentRunner-Runner.ipa
           mkdir -p Payload
           cp -R WebDriverAgent/build/Build/Products/Debug-iphoneos/WebDriverAgentRunner-Runner.app Payload/
           find Payload -name "*.dSYM" -exec rm -rf {} +
-          zip -r WebDriverAgentRunner-Runner.ipa Payload
+          zip -qry WebDriverAgentRunner-Runner.ipa Payload
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
